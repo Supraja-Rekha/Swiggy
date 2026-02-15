@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./swiggy.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+    <nav class="firstnav">
+        <div class="a">
+            <div class="a1"></div>
+            <div class="a2">
+                <img class="swiggyicon" height="30%" width="40%"
+                    src="data:image/png;base64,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"
+                    alt="">
+                <h1>Swiggy</h1>
+            </div>
+            <div class="a3"></div>
+            <div class="a4">Swiggy Corporate</div>
+            <div class="a5">Patner with us</div>
+            <div class="a6">
+                <p>Get the app
+                    <i class="fa-solid fa-arrow-up"></i>
+                </p>
+            </div>
+            <div class="a7">
+                <p>Sign in</p>
+            </div>
+            <div class="a8"></div>
+        </div>
+
+
+
+        <div class="innernav2">
+            <div class="sideimg">
+                <img height="100%" style="transform: scale(1);" width="100%"
+                    src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Veggies_new.png"
+                    alt="">
+            </div>
+            <div class="centrehead">
+                <h1>Order food & groceries. Discover <br> best restaurants. Swiggy it!</h1>
+                <div class="maindata">
+                    <div class="maindata1"></div>
+                    <div class="maindata2">
+                        <span>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <h3>Ali Nagar, Yella Reddy Guda, Hyderabad, Telangana 500073, India</h3>
+                            <i class="fa-solid fa-angle-down"></i>
+                        </span>
+
+                    </div>
+                    <div class="maindata3">
+                        <input class="search1" placeholder="Search for restaurant, item pr more" type="text">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div class="maindata1"></div>
+                </div>
+
+
+
+            </div>
+            <div class="sideimg">
+                <img height="110%" width="100%" style="transform: scale(1);"
+                    src="https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/portal/testing/seo-home/Sushi_replace.png"
+                    alt="">
+            </div>
+            <div class="box">
+                <div class="boxmain1">
+                    <div class="boxmain11">
+                        <h1>FOOD DELIVERY <br> <span style="font-size:large; color: gray;"> FROM RESTUARANTS </span>
+                        </h1>
+                        <h3>UPTO 60% OFF</h3>
+                    </div>
+                    <div class="boxmain12">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <img class="boximg"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF5AxIadBZA2VCq5LhbIwzDLHjc6xwfzi40A&s "
+                            alt="">
+                    </div>
+                </div>
+                <div class="boxmain1">
+                    <div class="boxmain11">
+                        <h1>INSTAMART <br> <span style="font-size:large; color: gray;"> INSTANT GROCERIES </span> </h1>
+                        <h3>UPTO 60% OFF</h3>
+                    </div>
+                    <div class="boxmain12">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <img class="boximg" style="transform: scale(1.2);"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHCrUbk8ZnVtfwJ2nPQvrKq7IDbKFPP5hWvg&s "
+                            alt="">
+                    </div>
+                </div>
+                <div class="boxmain1">
+                    <div class="boxmain11">
+                        <h1>DINEOUT <br> <span style="font-size:large; color: gray;">EAT OUT & SAVE MORE </span> </h1>
+                        <h3>UPTO 50% OFF</h3>
+                    </div>
+                    <div class="boxmain12">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <img class="boximg"
+                            src="https://previews.123rf.com/images/takasumi/takasumi1510/takasumi151000226/46196249-dinner-plate-knife-spoon-and-fork-on-white-background.jpg "
+                            alt="">
+
+                    </div>
+                </div>
+
+            </div>
+
+
+    </nav>
+
+    <div class="main1">
+        <div class="bodymain">
+            <div class="body-1">
+                <h2>Order our best food options</h2>
+            </div>
+            <div class="body-2">
+                <div class="foodimg"><img
+                        src="https://tse3.mm.bing.net/th/id/OIP.eZ_TuSt6U0RU39h2wMQtlAHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Biryani</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.I0zd1YBsvsdhPgPNkGJ9mwHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Shawarma</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.JsZL70RUbNwFvCIzFo8yrAHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Pizza</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.4xwXwYMDlEx0U1Jdt8-CyQHaEp?pid=Api&P=0&h=180" alt="">
+                    <p>chinese</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.8zlrSv6agghwc6xtRPHiEgHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Burger</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse3.mm.bing.net/th/id/OIP.Q2crxeuFNBjXZ3Nscktn7wHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>SouthIndia</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.yi8ziFGTNv0FdNc8_WTcNQHaGF?pid=Api&P=0&h=180" alt="">
+                    <p>NorthIndia</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.qFoI92BZdFZedGtPRCJLeAHaGX?pid=Api&P=0&h=180" alt="">
+                    <p>Cake</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse3.mm.bing.net/th/id/OIP.-p0F7RV1lpTe1vXvXU3pbwHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Idly</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.eyFLVlMXHrXs8IMCv--P7wHaFk?pid=Api&P=0&h=180" alt="">
+                    <p>Rolls</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.ilozaFTg1qzRxBEpQczO6wHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Dosa</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.Go_VYI_GColXvp8j-QApjQHaFO?pid=Api&P=0&h=180" alt="">
+                    <p>Parotta</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.-A6xxddga9lqMNtF664mcAHaFh?pid=Api&P=0&h=180" alt="">
+                    <p>Noodles</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse1.mm.bing.net/th/id/OIP.tLc7s_7jOQtgbKvG-cCh5wHaE7?pid=Api&P=0&h=180" alt="">
+                    <p>Paratha</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse1.mm.bing.net/th/id/OIP.LRxRedZr7v_KMhaLJrjtkQHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Cake</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.sQq75LvvgrjEPCIio5NmKgHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Salad</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse1.mm.bing.net/th/id/OIP.VaR8ZTU9zMCQPj5NQEq3DwHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Mamos</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.hXvRSyiA1MUT7MvJxLdf-gHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Kebab</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.HktZveQg5K-Obn-9qqA9lQHaE8?pid=Api&P=0&h=180" alt="">
+                    <p>Ice Cream</p>
+                </div>
+                <div class="foodimg"><img
+                        src="https://tse3.mm.bing.net/th/id/OIP.lvCDroDW4PChsnJfY8nMZwHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Cool Drink</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section class="main2">
+        <div class="bodymain2">
+            <div class="body2-1">
+                <h2 style=" font-family: Arial, Helvetica, sans-serif;">Shop groceries on Instamart</h2>
+            </div>
+            <div class="body2-2">
+                <div class="foodimg2">
+                    <p><img src="https://tse3.mm.bing.net/th/id/OIP.qcA-_16zpV_N00_5OMZf0QHaHa?pid=Api&P=0&h=180"
+                            alt="">
+                    <p> Vegetables</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.A7Fasse91Q8_dyhJDwePWAHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Fresh Fruits</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse3.mm.bing.net/th/id/OIP.padLvSbz1djKZbZckao8gAHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Dairy, Breads and Eggs</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.MUGHsaMHQcRuUBTNlOI8jQAAAA?pid=Api&P=0&h=180" alt="">
+                    <p>Rice,Atta and Dals</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.CJ7bea4qHywD4tBkD2FIaAHaIX?pid=Api&P=0&h=180" alt="">
+                    <p>Masala and Dry Fruits</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse1.mm.bing.net/th/id/OIP.esFLNj3nvochDtR-VgNDXAHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Oils and Ghee</p>
+                </div>
+                <div class="foodimg2"> <img
+                        src="https://tse3.mm.bing.net/th/id/OIP.1QmcRXvQPAaOOzYOEN4OJwHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Munchies</p>
+                </div>
+                <div class="foodimg2"> <img
+                        src="https://tse3.mm.bing.net/th/id/OIP.dg0Hkgtmbpz-sraT8zYq0gHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Sweet Tooth</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse3.mm.bing.net/th/id/OIP.yjk8qCNCxyw0BlieuqyxIAAAAA?pid=Api&P=0&h=180" alt="">
+                    <p> Cold Drinks and Juices</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse1.mm.bing.net/th/id/OIP.qJG33LpqWQNDO5PkMJSCQwHaFN?pid=Api&P=0&h=180" alt="">
+                    <p>Biscuits and Cakes</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.R_vcA-WFKNEvDcpcRFJlewHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Meat and Seafood</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.zW4w76d2pCO_CN85A43fZAHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Tea, Coffee and More</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.VDsMFsVY5stfuzeE77wMWQAAAA?pid=Api&P=0&h=180" alt="">
+                    <p>Cleaning Essentials</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse2.mm.bing.net/th/id/OIP.ugLfOm4nwCL0u8n7KubfRAAAAA?pid=Api&P=0&h=180" alt="">
+                    <p>Pet Supplies</p>
+                </div>
+                <div class="foodimg2"><img
+                        src="https://tse4.mm.bing.net/th/id/OIP.oHUk9bnapUKYkdkMazE_zwHaHa?pid=Api&P=0&h=180" alt="">
+                    <p>Baby Care</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+
+
+
+
+    <section class="scan">
+        <div class="scanbox">
+            <div class="appdata">
+                <div class="a2" style="height: 100px; width: 100px;">
+                    <img class="swiggyicon" height="30%" width="40%"
+                        src="data:image/png;base64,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"
+                        alt="">
+                    <h1>Swiggy</h1>
+
+                </div>
+                <h1 style="color :white; font-size: 35px;">Get the Swiggy App now!</h1>
+                <h3 style="color :gray">For best offers and discounts curated specail for you.</h3>
+            </div>
+            <div class="appimg">
+
+            </div>
+        </div>
+
+    </section>
+
+
+    <section class="foot">
+        <div class="footpart1">
+            <div class="b2" style=" display: flex;align-items: center; justify-content: center; ">
+                <img style="border-radius: 20px;" class="swiggyicon" height="60px" width="60px"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAAACoCAMAAABt9SM9AAAAjVBMVEX/////XQ3/TwD/WQD/TQD/UQD/VwD/VQD/5t7/g1f/SgD/7eb/49r//Pr/4df/1sr/9/T/w7D/8Or/y7v/7uj/mXj/dkH/r5X/aCb/3dL/bC7/bzT/0cP/t6D/i2P/+fb/sZn/kmz/ZB3/nn//v6r/p4v/pIf/e0n/dT7/lnP/wK3/iF7/gVP/aSn/uqRFDHEYAAAGyElEQVR4nO2da3OqMBCGJVfFC1JaL1VbrVV7O/3/P+9AxRarhCQkpCw8X87MaTvDvhOS3c3u0um0tDSA8Wj5ud7dxeynqyjou36ev0o33E44QZRzzmLifyglaLZZzV0/2R9jHG4woQx7F2DGETmsuq6f8K8wDA+xUJc6ZRTj5GnavpKdzmhD6JUVdamXP4lcP6tjlgsiXFNnelG2Hrp+YHdEMySxqDJwOnX9zI4YvChK9SUXf3P93A4YvvrqUiXQ+5HrZ6+aJedaUsVgf+v66atlQ3SlSuDewLUB1dH1tJfVaXGtXNtQFaHmbpUF9VxbUQ3bUq/gCT4buzakAt6pCa2SqBF+wDgpuV1l1ELQfYiFMa1iCOzszYt0JCinFuS1dTC5rhIo3MTNg2mtPIyhnok7ZFqrWK1711bZIfLNaxX7Ww+u7bJB34gvegn5dG2ZBWblY5zr+PCc063xzf0Enrm2zTRzKxvWEbpzbZ1hPFsvYQKwF3FqKHq+Dn5xbZ9JbiydhCcQpCvFB7Mh4QXYc22hObp6uzum4lv9DBSOs/WutbDYIlzeyUZI2LWNptBbWHiS/O2z5MlAody9vmotLBp8/bGstE+OjTTEo95RiI7OU0/SQUOBYzPNsNILdBTFYu+OzTSDZgStKJZHIKQBR5oOqapY9NmxoSbYaaYbVMU6np4150kzhFYVC8J7qJ0gVRaLho5NLc+zbtJPWSy2cWxqebRjaGWxAIQ82kk/dbFI3W9c9TNZ6mLRume1ltopUnWxeN1z8ZqxjpZYuO7VgHfaOVJ1sby650sPFW7wnu/Y2LLo+u96Yt04trYk+oUzGntWzR2tof4dmHIgTZ9qvrDGFYmVtG/WPkVTXqyPIrEw45QsdgCqS0tcRadiTUmOWjhRiRIy26yDR8dmmqG8WJ3dhBGCaAaECCH4vvc6fQM1zKD8a5jw2B8FyygKwzCKlkEw6t7CWEq/0LwG+yVWU2jFUkC/hg18Z84lE/1wp0Hdqikb7awDgPsHVab6Rco8uunncDN+hDgOIypRTBp7nAI4XvS2q2XN48Ezuhb6dU58+fAEvy5dG2mKEmkHWRjCUHrxFzYL4E9QD4afsbVcqHwE+yDexdBqu8APAMpC7HXO/YaDGFBTyWvoQah06JTx4dUgEDyut4o2LRCBd1WbFgix7LYaZsQCkf+y1/B7BgjfoRNYDA8zgDgNy1zhq2hV93qjlEqcB752baYZyuS0pKEwGp2qSNPE+zuUq0TbLdIepAZ8/SpcaWpffPuDfU8LwZloZz8DSF2baA7dnkNpAPTt/HBvOT6sfXNFFtmJA7oQSHeuQ7tiMViz7PZWD0QK4m7nm77FYWOxl+XaPMPY9OIZiJudDAOLS4uAK+VSau9SAi9c22YczSFaEoCZcJTB2q4FKNT5xtbgP753bZkNLI2UrHuXYQ7/bOzxQGZBXWDFMwX7tQELU87xwbVR1oh800ciAXKrc43bO0YQ+mmGy0cu8gbokJ4xHgQn5vP5aDQYDLoJg5TkP0ajkdz4DAQr36BNIOFpQF9Y8kg4saRdWCnFBSXtwvqmWCzIR6EihWIB9rGUKRQL2OcYiugH4Wp/99D7iOltttNwnimGKRIL1M2qmMHnZkYIpZwzhr9gjFPk/5uesghFYoGofJfgcYcJZ1eTEJj76fVygViACmeE3IqDmXRoWIFYQCpuC4nEOpDbr98S/xJqSsP5WJyqSTcjoVgN8kfFg55kxPLB3RXmshQKISEWf3VsQZUIPz+QdpaIxKKQaoyKEG7xabWV4Fcas7sfEdUCFooF4qsCCgSCbFWhWD6kgWwyCA7EIrHo1PGzV46gUISKxYLy9SYV8ps200qPPLF8qNeqAvKLcsViwZjgoEqYt3SOsWFO1Q2kDz+qkDf/HH8kP80pFfThdOkokVuxxWbr9ez6RX8zX8KEVd62hTm/vq6aeBKeUJ6u1aBkwwWqFVvgPkauhFrpZIMyfldRaq5L882NRaU8HtX+YwJlkX8RGZChIGWQPhFxk7KjOcgO2Gqq637OSmqyT7O9hh9k5qDDGQlSkrHE0uIgZomZICzctvy2xu+b94JeAgqy80uToXjXYg27+ipgLnTkOZThWIbYCxz51sP6Tb4jj6DMxjdHbo6ZA+2+LEWO/4Bnrh/sT/Jw9dYVNaQmWZVrU5hbbzSHK4lA1LgaEGku8g8c1mAss/TOwx587/qB/jLDs20LszbVIOJsclSTb1Sl+PzZtnxIIyLt8O1toTaPXMwTbg9CaY63PazNuUuRTKzBXntJKMeeerSNCGU5NLEgWZdx6zS0NIn/585ghQw0wrQAAAAASUVORK5CYII="
+                    alt="">
+                <h1
+                    style=" font-size: 35px; margin-left: 20px; color: orangered; font-family: Arial, Helvetica, sans-serif;">
+                    Swiggy</h1>
+
+            </div>
+            <p style="margin-top: 5px; margin-left: 35px; font-size: 19px; color: gray; ">© 2025 Swiggy Limited</p>
+        </div>
+        <div class="footpart1" style="margin-left: 100px;">
+            <h3>Company</h3>
+            <p>About Us</p>
+            <p>Swiggy Corporate</p>
+            <p>Careers Team</p>
+            <p>Swiggy One</p>
+            <p>Swiggy Instamart</p>
+            <p>Swiggy Dineout </p>
+            <p>Minis</p>
+            <p>Pyng</p>
+        </div>
+        <div class="footpart1">
+            <div class="footpart1">
+                <h3>Contact Us</h3>
+                <p>Help & Support</p>
+                <p>Partner With Us</p>
+                <p>Ride With US</p>
+            </div>
+
+            <div class="footpart1" style="margin-top: 20%;">
+                <h3>Legal</h3>
+                <p>Term & Conditions</p>
+                <p>Cookie POlicy</p>
+                <p>Privacy Policy</p>
+            </div>
+        </div>
+        <div class="footpart1">
+            <h3>Available in</h3>
+            <p>bangalore</p>
+            <p>pune</p>
+            <p>Vijaya Wada</p>
+            <p>Chennai</p>
+            <p>Maha Rashtra</p>
+            <p>Hyderbad</p>
+            <p>Delhi</p> <select
+                style="height: 35px; width: 100px; border-radius: 10px; background-color: rgb(245, 240, 240);" name=""
+                id="">
+                <option selected value="">685 cities</option>
+            </select>
+        </div>
+        <div class="footpart1">
+
+            <div class="footpart1">
+                <h3>Life at Swiggy</h3>
+                <p>Explore with Swiggy</p>
+                <p>Swiggy News</p>
+                <p>Snacables</p>
+            </div>
+
+            <div class="footpart132">
+                <h3>Social Links</h3>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-facebook"></i>
+                <i class="fab fa-linkedin"></i>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-pinterest"></i>
+
+            </div>
+        </div>
+
+    </section>
+</body>
+
+</html>
